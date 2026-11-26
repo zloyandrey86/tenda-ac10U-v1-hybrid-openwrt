@@ -159,6 +159,31 @@
 		interrupts = <4>;
 	};
 
+	/*
+	 * USB 2.0 Host Controller (RTL8197FS on-chip)
+	 *   EHCI: 0x18021000, OHCI: 0x18020000 (физические адреса)
+	 * IRQ: у обоих контроллеров общая линия — сверить точный номер
+	 * с регистрацией platform_device в ветке vladisslav2011:
+	 *   grep -rn "usb_ehci\|ehci.*irq" arch/mips/rtl819x/
+	 * В SDK-логе на RTL8197F оба делят IRQ 21; нумерация intc
+	 * должна совпадать с тем, как драйвер intc мапит номера.
+	 */
+	ehci: ehci@18021000 {
+		compatible = "realtek,rtl819x-ehci";
+		reg = <0x18021000 0x100>;
+		interrupt-parent = <&intc>;
+		interrupts = <21>;
+		status = "okay";
+	};
+
+	ohci: ohci@18020000 {
+		compatible = "realtek,rtl819x-ohci";
+		reg = <0x18020000 0x100>;
+		interrupt-parent = <&intc>;
+		interrupts = <21>;
+		status = "okay";
+	};
+
 	pcie_clk: pcie_clk {
 		#clock-cells = <0>;
 		compatible = "fixed-clock";
