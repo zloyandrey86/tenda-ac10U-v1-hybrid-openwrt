@@ -43,7 +43,7 @@
 
 	soc {
 		compatible = "simple-bus";
-		ranges = <0x0 0x18000000 0x10000>;
+		ranges = <0x0 0x18000000 0x22000>;
 
 		#address-cells = <1>;
 		#size-cells = <1>;
@@ -273,4 +273,18 @@
 		/* realtek,reset-gpio = <&gpio1 26 GPIO_ACTIVE_LOW>; */
 		realtek,ext-rgmii-delay = <0x02>;
 	};
+};
+static const struct of_device_id rtl819x_ehci_of_match[] = {
+	{ .compatible = "realtek,rtl819x-ehci" },
+	{ },
+};
+MODULE_DEVICE_TABLE(of, rtl819x_ehci_of_match);
+
+static struct platform_driver rtl819x_ehci_driver = {
+	.probe		= rtl819x_ehci_probe,
+	.remove		= rtl819x_ehci_remove,
+	.driver = {
+		.name		= "rtl819x-ehci",
+		.of_match_table	= rtl819x_ehci_of_match,
+	},
 };
